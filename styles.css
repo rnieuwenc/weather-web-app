@@ -1,0 +1,204 @@
+:root {
+  --bg: #0c1338;
+  --bg-alt: #1b2a6b;
+  --panel: rgba(255, 255, 255, 0.12);
+  --panel-strong: rgba(255, 255, 255, 0.18);
+  --text: #eef6ff;
+  --text-soft: #c8d7ff;
+  --accent: #ffd34d;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top left, rgba(255, 152, 102, 0.18), transparent 28%),
+              radial-gradient(circle at top right, rgba(112, 181, 255, 0.16), transparent 24%),
+              linear-gradient(180deg, #08122d 0%, #101b3f 45%, #0e1c38 100%);
+}
+
+.app-shell {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.hero {
+  display: grid;
+  gap: 24px;
+  padding: 28px 28px 34px;
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c5d1ff;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.03;
+}
+
+.subtitle {
+  margin: 16px 0 0;
+  max-width: 720px;
+  line-height: 1.75;
+  color: var(--text-soft);
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.search-form input,
+.search-form button {
+  border: none;
+  border-radius: 18px;
+  padding: 16px 20px;
+  font-size: 1rem;
+}
+
+.search-form input {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text);
+}
+
+.search-form input::placeholder {
+  color: rgba(238, 246, 255, 0.6);
+}
+
+.search-form button {
+  background: #f7b32b;
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.search-form button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.panel {
+  margin-top: 28px;
+  padding: 24px;
+  border-radius: 28px;
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.hidden {
+  display: none;
+}
+
+.status {
+  font-size: 1rem;
+  margin: 14px 0 0;
+  min-height: 1.4em;
+  color: #ffd96a;
+}
+
+.current-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.current-icon {
+  width: 112px;
+  height: 112px;
+  border-radius: 32px;
+  display: grid;
+  place-items: center;
+  font-size: 3.4rem;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.current-label {
+  margin: 0 0 6px;
+  color: #c5d1ff;
+  font-size: 0.95rem;
+}
+
+.current-details {
+  margin: 12px 0 0;
+  color: var(--text-soft);
+}
+
+.forecast-panel h2 {
+  margin: 0 0 18px;
+}
+
+.forecast-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.forecast-card {
+  padding: 18px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  gap: 10px;
+  text-align: center;
+}
+
+.forecast-card span {
+  font-weight: 700;
+}
+
+.forecast-emoji {
+  font-size: 2rem;
+}
+
+.weather-sunny { background: linear-gradient(180deg, #ffd95d 0%, #ffb64d 100%); }
+.weather-cloudy { background: linear-gradient(180deg, #93d5ff 0%, #6c99fa 100%); }
+.weather-rain { background: linear-gradient(180deg, #8bd5ff 0%, #5b8bff 100%); }
+.weather-storm { background: linear-gradient(180deg, #6b6cff 0%, #2b2f72 100%); }
+.weather-snow { background: linear-gradient(180deg, #e6f8ff 0%, #b2e7ff 100%); }
+.weather-fog { background: linear-gradient(180deg, #a7b6d9 0%, #66749f 100%); }
+
+.forecast-card.weather-sunny,
+.forecast-card.weather-cloudy,
+.forecast-card.weather-rain,
+.forecast-card.weather-storm,
+.forecast-card.weather-snow,
+.forecast-card.weather-fog {
+  color: #0f172a;
+}
+
+@media (max-width: 700px) {
+  .hero {
+    padding: 24px;
+  }
+  .current-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .current-icon {
+    width: 100%;
+    height: auto;
+    padding: 24px 0;
+  }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Glow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Bright Weather</p>
+        <h1>Local weather + weekly forecast</h1>
+        <p class="subtitle">Search any city and see a colorful current weather display with a seven-day preview.</p>
+      </div>
+      <form id="search-form" class="search-form">
+        <input id="city-input" type="text" placeholder="Enter a city, e.g. Paris" aria-label="City name" required>
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <main>
+      <section id="status" class="status"></section>
+
+      <section id="current-weather" class="panel current-panel hidden">
+        <div class="current-card">
+          <div class="current-icon" id="current-icon">☀️</div>
+          <div>
+            <p class="current-label" id="current-location"></p>
+            <h2 id="current-temp"></h2>
+            <p id="current-description"></p>
+            <p class="current-details" id="current-details"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="forecast" class="panel forecast-panel hidden">
+        <h2>Weekly Forecast</h2>
+        <div id="forecast-grid" class="forecast-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
